@@ -137,19 +137,26 @@ const booksData = [
         illustrator: "Alison Lee Chapman",
         illustratorSlug: null,
         illustratorUrl: "https://www.alisonleechapman.com",
-        ageRange: null,
+        ageRange: "Ages 8-12",
         releaseYear: 2026,
-        expectedRelease: "Fall 2026",
-        category: ["coming-soon"],
-        status: "coming-soon",
-        coverImage: null,
-        description: "A forthcoming children's story set in Philadelphia's Wissahickon Valley. Drawing on the area's nature and local history, it invites young readers to step away from their screens and discover the adventures waiting in the natural world around them.",
+        category: ["middle-grade", "new"],
+        status: "available",
+        coverImage: "../../assets/images/shire_of_the_wissahickon_cover.jpg",
+        description: "Deep within Philadelphia's Wissahickon Valley, where ancient trees arch over winding trails and the creek slips past moss-covered rocks, there are places most people walk right by. But for those curious enough to look more closely, the Wissahickon holds secrets&mdash;and perhaps even a little magic.",
+        descriptionParagraphs: [
+            "What if the woods you thought you knew were hiding a world you never imagined?",
+            "Deep within Philadelphia's Wissahickon Valley, where ancient trees arch over winding trails and the creek slips past moss-covered rocks, there are places most people walk right by. But for those curious enough to look more closely, the Wissahickon holds secrets&mdash;and perhaps even a little magic.",
+            "<em>The Shire of the Wissahickon</em> invites young readers into an imaginative adventure inspired by one of Philadelphia's most beloved natural landscapes. Blending the wonder of the real Wissahickon with mystery, folklore, friendship, and fantasy, Michael Gallagher transforms familiar woods into a place where the boundary between the everyday and the extraordinary begins to disappear.",
+            "As the story unfolds, readers are drawn deeper into a hidden world tucked among the forest paths, rocky hillsides, old stone structures, and rushing waters of the Wissahickon. What begins with curiosity becomes an adventure filled with unexpected discoveries, challenges, and encounters that suggest far more is happening beneath the canopy than anyone realizes. Along the way, the story explores courage, friendship, belonging, and the importance of protecting the places&mdash;and communities&mdash;we call home.",
+            "Written for middle-grade readers while offering plenty for families and adults to enjoy together, <em>The Shire of the Wissahickon</em> captures the particular magic of childhood exploration: the feeling that stepping off a familiar path might lead somewhere entirely new.",
+            "Every trail has a story. Some lead somewhere you never expected."
+        ],
         reviews: [],
         retailers: {
-            amazon: null,
-            barnesNoble: null,
-            bookshop: null,
-            strand: null
+            amazon: "https://www.amazon.com/Shire-Wissahickon-Mike-Gallagher/dp/B0HLDH2N5T",
+            barnesNoble: "https://www.barnesandnoble.com/w/the-shire-of-the-wissahickon-mike-gallagher/1151497413?ean=9798999124159",
+            bookshop: "https://bookshop.org/p/books/the-shire-of-the-wissahickon/4e29f92570bef53b?ean=9798999124159",
+            strand: "https://www.strandbooks.com/the-shire-of-the-wissahickon-9798999124159.html"
         }
     },
     {
