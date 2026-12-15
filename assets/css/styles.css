@@ -497,8 +497,8 @@ header {
     position: relative;
     display: flex;
     align-items: center;
-    gap: 36px;
-    max-width: 920px;
+    gap: 76px;
+    max-width: 880px;
     margin: 0 auto;
     padding: 42px 48px;
     background-color: var(--cream);
@@ -522,8 +522,12 @@ header {
 .event-cover {
     position: relative;
     flex-shrink: 0;
-    /* Room for the portrait, offset so it clears the jacket's credit lines */
-    padding: 0 54px 20px 0;
+    /* The column is exactly the jacket's width so it sits evenly; the
+       portrait overhangs into the gap rather than reserving space here.
+       The 5px nudge offsets the tilted jacket's corner, which overhangs
+       to the left, so the card's left and right margins read as equal. */
+    padding-bottom: 20px;
+    padding-left: 5px;
 }
 
 .event-jacket {
@@ -542,7 +546,7 @@ header {
 /* Author portrait, ringed in cream with a thin gold edge */
 .event-author {
     position: absolute;
-    right: 0;
+    right: -54px;
     bottom: 0;
     width: 84px;
     height: 84px;
