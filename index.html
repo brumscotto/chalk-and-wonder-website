@@ -47,6 +47,22 @@
         </div>
     </section>
 
+    <!-- Upcoming Event: hidden automatically once data-event-end has passed -->
+    <section class="event-banner" id="event-banner" data-event-end="2026-12-21T00:00" hidden>
+        <div class="container">
+            <div class="event-card">
+                <span class="event-tag">Meet the Author</span>
+                <h3>Book Signing with Michael Gallagher</h3>
+                <p class="event-book"><em>The Shire of the Wissahickon</em></p>
+                <ul class="event-details">
+                    <li><i class="bi bi-calendar-event"></i> Sunday, December 20 &middot; 2&ndash;4 PM</li>
+                    <li><i class="bi bi-geo-alt"></i> booked. &mdash; 8511 Germantown Ave., Chestnut Hill</li>
+                </ul>
+                <a href="books/shire-of-the-wissahickon" class="btn">About the Book</a>
+            </div>
+        </div>
+    </section>
+
     <!-- Featured Books -->
     <section class="featured-books">
         <div class="container">
@@ -140,6 +156,16 @@
                 navLinks.classList.remove('active');
             }
         });
+
+        // Show the event banner only until its end date has passed
+        (function () {
+            const banner = document.getElementById('event-banner');
+            if (!banner) return;
+            const endsAt = new Date(banner.dataset.eventEnd);
+            if (!isNaN(endsAt) && Date.now() < endsAt.getTime()) {
+                banner.hidden = false;
+            }
+        })();
 
         // Load Featured Books
         document.addEventListener('DOMContentLoaded', function() {

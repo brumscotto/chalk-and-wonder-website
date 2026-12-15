@@ -455,6 +455,78 @@ header {
     background-color: var(--dark-gold);
 }
 
+/* Event Banner (homepage announcement for an upcoming event) */
+.event-banner {
+    padding: 50px 0;
+    background-color: var(--light-teal);
+}
+
+.event-card {
+    max-width: 640px;
+    margin: 0 auto;
+    background-color: white;
+    border-top: 5px solid var(--gold);
+    border-radius: 10px;
+    padding: 35px 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.event-tag {
+    display: inline-block;
+    background-color: var(--gold);
+    color: var(--navy);
+    padding: 5px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.event-card h3 {
+    color: var(--navy);
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+}
+
+.event-book {
+    color: var(--teal);
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+.event-details {
+    list-style: none;
+    margin-bottom: 25px;
+}
+
+.event-details li {
+    color: var(--navy);
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+.event-details i {
+    color: var(--teal);
+    margin-right: 8px;
+}
+
+@media (max-width: 768px) {
+    .event-card {
+        padding: 28px 20px;
+    }
+
+    .event-card h3 {
+        font-size: 1.35rem;
+    }
+
+    .event-details li {
+        font-size: 0.95rem;
+    }
+}
+
 /* Books Page Styles */
 .books-content {
     padding: 60px 0;
