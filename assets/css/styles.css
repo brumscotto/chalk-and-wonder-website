@@ -457,73 +457,235 @@ header {
 
 /* Event Banner (homepage announcement for an upcoming event) */
 .event-banner {
-    padding: 50px 0;
-    background-color: var(--light-teal);
+    position: relative;
+    padding: 70px 0;
+    /* Deeper than the hero's navy so the two dark bands stay distinct */
+    background:
+        radial-gradient(circle at 15% 20%, rgba(64, 176, 166, 0.28), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(244, 192, 48, 0.20), transparent 45%),
+        #142D39;
+    border-top: 3px solid var(--gold);
+    overflow: hidden;
+}
+
+/* Soft glows echoing the gold-and-teal of the press logo */
+.event-banner::before,
+.event-banner::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.event-banner::before {
+    width: 280px;
+    height: 280px;
+    top: -100px;
+    left: -80px;
+    background: rgba(244, 192, 48, 0.10);
+}
+
+.event-banner::after {
+    width: 220px;
+    height: 220px;
+    bottom: -90px;
+    right: -60px;
+    background: rgba(167, 219, 216, 0.12);
 }
 
 .event-card {
-    max-width: 640px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    max-width: 920px;
     margin: 0 auto;
-    background-color: white;
-    border-top: 5px solid var(--gold);
-    border-radius: 10px;
-    padding: 35px 30px;
-    text-align: center;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 42px 48px;
+    background-color: var(--cream);
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.30);
+}
+
+/* Thin gold rule inset like a printed invitation */
+.event-card::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    border: 1px solid rgba(244, 192, 48, 0.55);
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+.event-cover {
+    position: relative;
+    flex-shrink: 0;
+    /* Room for the portrait, offset so it clears the jacket's credit lines */
+    padding: 0 54px 20px 0;
+}
+
+.event-jacket {
+    display: block;
+    width: 170px;
+    border-radius: 4px;
+    transform: rotate(-4deg);
+    box-shadow: 0 16px 34px rgba(26, 58, 74, 0.38);
+    transition: transform 0.35s ease;
+}
+
+.event-card:hover .event-jacket {
+    transform: rotate(-1.5deg) translateY(-5px);
+}
+
+/* Author portrait, ringed in cream with a thin gold edge */
+.event-author {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--cream);
+    box-shadow:
+        0 0 0 2px rgba(244, 192, 48, 0.85),
+        0 8px 20px rgba(26, 58, 74, 0.35);
+}
+
+.event-body {
+    flex: 1;
 }
 
 .event-tag {
-    display: inline-block;
-    background-color: var(--gold);
-    color: var(--navy);
-    padding: 5px 16px;
-    border-radius: 20px;
-    font-size: 0.8rem;
+    display: block;
+    color: var(--teal);
+    font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-    margin-bottom: 15px;
+}
+
+.event-tag::after {
+    content: "";
+    display: block;
+    width: 38px;
+    height: 2px;
+    margin: 9px 0 12px;
+    background-color: var(--gold);
 }
 
 .event-card h3 {
     color: var(--navy);
-    font-size: 1.6rem;
-    margin-bottom: 8px;
+    font-size: 1.75rem;
+    line-height: 1.25;
+    margin-bottom: 6px;
 }
 
 .event-book {
     color: var(--teal);
-    font-size: 1.1rem;
-    margin-bottom: 20px;
+    font-size: 1.05rem;
+    margin-bottom: 24px;
+}
+
+.event-when {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.event-date {
+    flex-shrink: 0;
+    width: 74px;
+    padding: 9px 0 11px;
+    text-align: center;
+    background-color: var(--navy);
+    color: var(--cream);
+    border-radius: 8px;
+    box-shadow: 0 8px 18px rgba(26, 58, 74, 0.28);
+}
+
+.event-date-month {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.event-date-day {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
 }
 
 .event-details {
     list-style: none;
-    margin-bottom: 25px;
+    margin: 0;
 }
 
 .event-details li {
     color: var(--navy);
-    margin-bottom: 8px;
-    font-size: 1rem;
+    font-size: 0.97rem;
+    line-height: 1.5;
 }
 
-.event-details i {
-    color: var(--teal);
-    margin-right: 8px;
+.event-details li strong {
+    font-size: 1.06rem;
+}
+
+/* Dim only the street address; the venue name carries weight */
+.event-details li:last-child {
+    opacity: 0.7;
+}
+
+.event-btn {
+    box-shadow: 0 8px 18px rgba(64, 176, 166, 0.35);
 }
 
 @media (max-width: 768px) {
+    .event-banner {
+        padding: 45px 0;
+    }
+
     .event-card {
-        padding: 28px 20px;
+        flex-direction: column;
+        gap: 26px;
+        padding: 34px 24px;
+        text-align: center;
+    }
+
+    .event-jacket {
+        width: 145px;
+        transform: rotate(-3deg);
+    }
+
+    .event-author {
+        width: 72px;
+        height: 72px;
+    }
+
+    /* Centre the accent rule along with the rest of the stacked layout */
+    .event-tag::after {
+        margin-left: auto;
+        margin-right: auto;
     }
 
     .event-card h3 {
-        font-size: 1.35rem;
+        font-size: 1.4rem;
+    }
+
+    .event-when {
+        justify-content: center;
+        text-align: left;
     }
 
     .event-details li {
-        font-size: 0.95rem;
+        font-size: 0.93rem;
     }
 }
 
